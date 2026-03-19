@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة عيد الفطر</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(45deg, #1a0000, #4d0000, #000033);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            max-width: 90%;
+            border: 2px solid gold;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        #greeting-text {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            min-height: 80px;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 1px 1px 5px #ff0000;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff4500, #ff8c00);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 25px rgba(255, 215, 0, 0.8);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 2.5rem;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ أهلاً بيك في فرحة العيد ✨</h1>
+        <div id="greeting-text">اضغط على الزرار عشان تشوف هديتك!</div>
+        <button onclick="generateGreeting()">عـيـدك مـبـارك 🎉</button>
+    </div>
+
+    <audio id="eidSong" loop>
+        <source src="eid_song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const greetings = [
+            "كل عام وأنتم بخير، وتقبل الله طاعتكم وصيامكم 🌙",
+            "عساكم من عواده، العيد فرحة ما تكمل إلا بوجودكم ❤️",
+            "عيد مبارك، ينعاد علينا وعليكم بالخير واليمن والبركات ✨",
+            "عيد سعيد، ربنا يحقق الأماني ويجعل أيامكم كلها أعياد 🎇",
+            "من العايدين والفايزين، تقبل الله منا ومنكم صالح الأعمال 🔥",
+            "أجمل التهاني بمناسبة عيد الفطر المبارك، كل سنة وانتو طيبين 🎆",
+            "يا عسى عيدكم دايم سعيد، ويا عسى أيامكم كلها أعياد 💖"
+        ];
+
+        let songPlaying = false;
+
+        function generateGreeting() {
+            // تشغيل الأغنية لو ما شغالة
+            const song = document.getElementById("eidSong");
+            if (!songPlaying) {
+                song.play().catch(e => console.log("تحتاج تتفاعل مع الصفحة عشان الصوت يشتغل"));
+                songPlaying = true;
+            }
+
+            // اختيار رسالة عشوائية
+            const randomIndex = Math.floor(Math.random() * greetings.length);
+            const greetingElement = document.getElementById("greeting-text");
+            greetingElement.innerText = greetings[randomIndex];
+
+            // إنشاء تأثيرات بصرية (قلوب، نار، ألعاب نارية) بتطير في الشاشة
+            createParticles();
+        }
+
+        function createParticles() {
+            const emojis = ['❤️', '🎆', '🔥', '✨', '🎉', '🎇'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    // تحديد موقع عشوائي للشاشة
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.top = (Math.random() * 50 + 50) + 'vh'; 
+                    
+                    document.body.appendChild(particle);
+
+                    // إزالة العنصر بعد انتهاء الحركة عشان ما يتقّل الموقع
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
